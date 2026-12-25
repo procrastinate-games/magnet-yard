@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Magnet Yard</title>
+<meta name="theme-color" content="#142131">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<canvas id="yard"></canvas>
+<header>
+<div id="bar">
+<div id="brand"><strong id="first"></strong> <b id="last"></b></div>
+<div id="stats" hidden>
+<div><small data-t="score"></small><span id="score"></span></div>
+<div><small data-t="combo"></small><span id="combo"></span><i id="fuse"></i></div>
+<div><small data-t="time"></small><span id="time"></span></div>
+</div>
+<nav>
+<button id="mute"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="waves" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/><path id="cross" d="M16 9l6 6m0-6-6 6"/></svg></button>
+<button id="pause"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></svg></button>
+<button id="globe" aria-label="Language / Язык" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg><span id="lang"></span></button>
+</nav>
+</div>
+<div id="meter"><i></i></div>
+<div id="options" hidden><button id="en" lang="en">English</button><button id="ru" lang="ru">Русский</button></div>
+</header>
+<footer>
+<div id="tip"></div><div id="keyboard" data-t="keys"></div><div id="sub"></div>
+</footer>
+<aside id="modal" hidden><section>
+<small id="eyebrow"></small>
+<h1 id="title"></h1>
+<div id="detail"></div>
+<button id="again"></button>
+</section></aside>
+<div id="feedback" aria-live="polite"></div>
+<span id="version"></span>
+<script type="module" src="./src/main.js"></script>
+</body></html>

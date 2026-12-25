@@ -1,8 +1,8 @@
 {
   "schema": "game-ai-usage/report@2",
-  "report_id": "23bf42aa-fc12-4c09-8cd6-6d3d7749af70",
-  "repo": "procrastinate-games/game-template",
-  "date": "2026-11-18",
+  "report_id": "738df83a-127a-4e52-a46d-d5a01fcf61b8",
+  "repo": "procrastinate-games/magnet-yard",
+  "date": "2026-12-25",
   "accuracy": "unknown",
   "models": [
     {

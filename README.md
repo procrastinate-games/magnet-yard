@@ -1,26 +1,38 @@
-# Make a new game
+# Magnet Yard
 
-1. Choose **Use this template → Create a new repository**, select **procrastinate-games**, make it public, and name it with a kebab-case game slug.
-2. Install the skill in the new repository: `npx skills add playableintelligence/game-creator` (optionally `-a claude-code`, `-a codex` or another agent).
-3. Ask your AI: “Make a game about X”. It follows `AGENTS.md`, [GAME-CREATOR.md](GAME-CREATOR.md), and [LOCALIZATION.md](LOCALIZATION.md): plans the game with you, builds it in English and Russian with a globe language selector, fills the English catalog text in `public/game.json` and sets `status` to `published`.
-4. Push to `main`. The shared [game-publisher](https://github.com/procrastinate-games/game-publisher) workflow tests, builds and publishes it, then refreshes the portal automatically.
+A 3D arcade game for [Games to Procrastinate To](https://procrastinate.games/). Run a magnetic crane for a 90-second shift and beat your local record.
 
-Your game URL is `https://<repository-name>.procrastinate.games/`. See **Actions → Publish game** for progress. No per-game Cloudflare setup or tokens are needed.
+## Play
 
-The template contains no game code: the skill scaffolds the engine it picks with you (canvas, Phaser, Three.js, DOM…). Until then `status` is `draft` and CI only checks `public/game.json`. `hidden` publishes a game without a portal card. Include a 960×600 `public/cover.webp`; otherwise the portal captures the running game.
+Drag a part into the bin with its symbol. You can also tap the part and then its bin. On a keyboard, use the arrows to select a part, press Space to lift, choose a bin with Left or Right and press Space again. Press P or Escape to pause. The globe switches between English and Russian. Play again starts the next shift immediately.
 
-Every new game starts in **English** on a fresh launch and offers **English / Русский** through a visible **globe language button** in its main menu and in-game pause/settings menu. Remember the player's choice across reloads and new runs without resetting game progress. Both languages cover the entire player-facing experience and meet the **same quality standard** for natural language, clarity and the game's intended style/humor. Edit while writing; check all text before the first release, then focus later reviews on changes and affected context. See [the full language and editorial standard](LOCALIZATION.md). Only these two languages are required for now.
+The first lift starts the clock. Each matching landing earns 100 points times the current multiplier. Keep landings less than four seconds apart to build up to ×5. A gold-ringed part adds 150 and a centered release adds 50. The bonuses stack, outside the multiplier. A wrong drop returns the part and resets the chain. Finish the drop before time runs out.
 
-The template's draft catalog is a placeholder. Set `languages` to `English, Russian` for a published game only after both versions have been implemented and verified; catalog prose itself stays in English.
+## Run locally
 
-Keep `useCustomDomain: true` in `public/game.json`. The shared publisher creates the Workers Custom Domain and verifies HTTPS before refreshing the portal. Worker names stay `pg-<slug>` and workers.dev remains available. Do not manually add per-game DNS records or a second deploy workflow. Existing games without this flag keep their current origins; changing an existing origin requires an explicit migration decision.
+Use Node.js 24 and a WebGL 2 browser. Run the following in the project directory.
 
-Do not copy a platform game list into game instructions. Read the live catalog at https://procrastinate.games/catalog-manifest.json and verify game details with its live game.json.
+```sh
+npm ci
+npm test
+npm run build
+npm run test:browser
+```
 
-## One source of platform rules
+The browser tests use Chromium at /usr/bin/chromium or CHROME_BIN and start their own loopback server. They use mouse, touch and keyboard input, plus clock advancement for the final buzzer. Screenshots go in artifacts/qa. Run npm run dev for development or npm run preview for the production build.
 
-Edit shared policy in [PLATFORM.md](PLATFORM.md), with [localization](LOCALIZATION.md) and [versioning](VERSIONING.md) standards in this same repository. Each game's AGENTS.md loads the current central policy at session start, pinned to one resolved commit for that session, then applies its local architecture and approved exceptions. Template descendants do not sync themselves; this loader is the bridge. Agents report unavailable policy access rather than claiming an automatic sync occurred.
+The build emits the portal-ready static files under dist/ with relative asset URLs, plus artifacts/Magnet-Yard.html containing the entire game and license notices. Use a regular browser window to open the single file. In managed browsers that restrict local HTML, serve dist/ instead. No external runtime requests, paid services or account are required.
 
-Public game updates require a semantic version and a 1–3 bullet CHANGELOG entry, tied to the deployed commit; pushing directly to main remains supported. See [VERSIONING.md](VERSIONING.md). Documentation-only work does not create a game release. [TODO.md](TODO.md) tracks existing-game adoption and the remaining publisher/portal/feedback integration.
+## Preview capture
 
-Browse the collection at [Games to Procrastinate To](https://procrastinate.games/). Keep this link in each generated game README. The shared publisher supplies SEO metadata and sitemaps for published games; see PLATFORM.md.
+Run npm run dev -- --host 127.0.0.1 --port 4183 and then node scripts/capture.js in another terminal. This uses Chromium and FFmpeg to record a silent, fixed-step gameplay clip and a 960×600 cover without the HUD. The preview uses the same mechanics and scene as the playable build.
+
+## Credits and storage
+
+All toy models, effects, scene layout and sounds were authored for this game in code. The scene uses Three.js, the Game Creator threejs-3d structure and event bus, and bundled Russo One and Rubik fonts. See NOTICE.txt and the dependency licenses included in both builds. Audio consists of short synthesized sound effects.
+
+Only the keys pg:magnet-yard:best, pg:magnet-yard:locale and pg:magnet-yard:mute are used. With storage blocked, records and preferences last until the page closes. Storage can differ between a local file, an embedded origin and a hosted game.
+
+For the optional wall-clock check, run npm run preview -- --host 127.0.0.1 --port 4182 after building, then node scripts/realtime.mjs. This exercises the 90-second limit with browser storage disabled and without advancing the simulation clock manually.
+
+[Play Magnet Yard](https://magnet-yard.procrastinate.games/)

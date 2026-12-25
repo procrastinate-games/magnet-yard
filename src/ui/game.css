@@ -1,0 +1,369 @@
+@import '@fontsource/russo-one/latin-400.css';
+@import '@fontsource/russo-one/cyrillic-400.css';
+@import '@fontsource/rubik/latin-600.css';
+@import '@fontsource/rubik/cyrillic-600.css';
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+[hidden] {
+  display: none !important;
+}
+:root {
+  color: #fff8e4;
+  background: #162337;
+  font:
+    600 16px Rubik,
+    sans-serif;
+  --gold: #ffca2d;
+  --dark: #101d2b;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  touch-action: none;
+}
+canvas {
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+canvas:active {
+  cursor: grabbing;
+}
+body:after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 52%, #0a1a2c44 76%, #081325ce);
+}
+header,
+footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+}
+header {
+  top: 0;
+  padding: max(10px, env(safe-area-inset-top)) 9px 14px;
+  background: linear-gradient(#0b1524d9, transparent);
+}
+#bar,
+footer {
+  margin: auto;
+  width: min(94vw, 610px);
+  background: #142335;
+  border: 2px solid #0a1626;
+  border-radius: 16px;
+  box-shadow:
+    inset 0 2px #43556a,
+    0 4px #0a1524,
+    0 7px 15px #101f3144;
+}
+#bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px 8px 17px;
+}
+#brand {
+  font: 400 clamp(18px, 4.7vw, 35px) / 0.93 'Russo One';
+  transform: skew(-7deg);
+  text-shadow: 0 3px #000;
+  letter-spacing: -0.03em;
+}
+b,
+strong {
+  font-weight: 400;
+}
+b,
+#combo,
+#tip,
+#eyebrow {
+  color: var(--gold);
+}
+nav {
+  display: flex;
+  gap: 5px;
+}
+button {
+  color: inherit;
+  background: #2c4056;
+  border: 0;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  font: inherit;
+  cursor: pointer;
+  box-shadow:
+    inset 0 2px #ffffff38,
+    0 3px #0a1626;
+}
+button:hover {
+  background: #3e5874;
+}
+button:active {
+  transform: translateY(2px);
+}
+button:focus-visible {
+  outline: 3px solid var(--gold);
+}
+svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#globe {
+  font-size: 13px;
+  padding: 0 10px;
+}
+#stats {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-around;
+  font: 400 clamp(19px, 4.9vw, 25px) / 1 'Russo One';
+  text-align: center;
+}
+#stats div {
+  min-width: 25%;
+  position: relative;
+}
+small {
+  display: block;
+  letter-spacing: 0.1em;
+  color: #bed3e5;
+  text-transform: uppercase;
+  font: 600 11px Rubik;
+  margin-bottom: 3px;
+}
+#fuse,
+#meter i {
+  height: 3px;
+  background: var(--gold);
+  display: block;
+  transform-origin: left;
+}
+#fuse {
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+}
+#meter {
+  width: min(86vw, 550px);
+  background: #091523;
+  height: 5px;
+}
+#meter i {
+  height: 5px;
+  border-radius: 3px;
+}
+#options {
+  position: absolute;
+  right: max(4vw, calc(50vw - 294px));
+  top: 90%;
+  padding: 9px;
+  display: grid;
+  gap: 7px;
+  background: var(--dark);
+  border-radius: 12px;
+}
+#options button {
+  justify-content: start;
+  padding: 0 15px;
+}
+[aria-pressed='true']:before {
+  content: '✓';
+  color: var(--gold);
+}
+footer {
+  bottom: max(15px, env(safe-area-inset-bottom));
+  z-index: 1;
+  pointer-events: none;
+  padding: 11px 6px;
+  text-align: center;
+}
+#tip {
+  font: 400 clamp(15px, 3.8vw, 20px) / 1.2 'Russo One';
+}
+#sub {
+  margin-top: 5px;
+  font-size: clamp(11px, 2.7vw, 14px);
+  color: #e0eaf2;
+}
+#version {
+  position: fixed;
+  left: 6px;
+  bottom: 1px;
+  font-size: 10px;
+  color: #b1bfce;
+  z-index: 1;
+}
+#modal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  background: #091622ab;
+}
+section {
+  width: min(90vw, 450px);
+  padding: 26px 15px;
+  border-radius: 18px;
+  border: 3px solid #ffc13d;
+  background: #17283a;
+  text-align: center;
+  box-shadow: 0 7px #080f1c;
+}
+h1 {
+  font: 400 clamp(26px, 6vw, 36px) 'Russo One';
+  margin: 7px 0;
+}
+#detail {
+  line-height: 1.55;
+  font-size: 15px;
+}
+#again {
+  background: #ffcb33;
+  color: var(--dark);
+  font: 400 20px 'Russo One';
+  padding: 0 24px;
+  margin: 20px auto 0;
+  box-shadow: 0 4px #bd7217;
+  min-height: 48px;
+}
+#feedback {
+  pointer-events: none;
+  position: fixed;
+  z-index: 1;
+  transform: translate(-50%, -50%) rotate(-4deg);
+  font: 400 clamp(14px, 3.9vw, 21px) 'Russo One';
+  white-space: nowrap;
+  background: #122335f0;
+  box-shadow: 0 3px #081628;
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+.low {
+  color: #ff7359;
+}
+@media (max-width: 520px) {
+  #lang {
+    display: none;
+  }
+  #bar {
+    padding: 7px 5px;
+  }
+  #brand {
+    margin-left: 7px;
+    font-size: 5.7vw;
+  }
+  :lang(ru) #brand {
+    font-size: 4.7vw;
+  }
+  small {
+    font-size: 9px;
+    letter-spacing: 0.05em;
+  }
+  nav {
+    gap: 3px;
+  }
+  #globe {
+    padding: 0;
+  }
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  #bar,
+  footer {
+    width: 22vw;
+    padding: 6px;
+  }
+  #bar {
+    flex-direction: column;
+    gap: 9px;
+  }
+  header {
+    right: auto;
+    padding: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  #meter {
+    width: 18vw;
+  }
+  #brand {
+    font-size: 4vw;
+    text-align: center;
+  }
+  #stats {
+    width: 100%;
+    font-size: 18px;
+  }
+  small {
+    font-size: 9px;
+  }
+  #options {
+    right: auto;
+    left: 100%;
+    top: 10%;
+  }
+  footer {
+    left: auto;
+    right: 7px;
+    bottom: 50%;
+    transform: translateY(50%);
+  }
+  #lang {
+    display: none;
+  }
+  #globe {
+    padding: 0;
+  }
+  nav {
+    gap: 2px;
+  }
+  #modal section {
+    max-width: 48vw;
+    padding: 14px;
+  }
+}
+#keyboard {
+  display: none;
+}
+@media (min-width: 860px) and (min-height: 570px) and (pointer: fine) {
+  #keyboard:not([hidden]) {
+    display: inline;
+  }
+  footer:has(#keyboard:not([hidden])) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 10px;
+  }
+  footer:has(#keyboard:not([hidden])) #tip {
+    font-size: 16px;
+  }
+  #keyboard {
+    font-size: 13px;
+    color: #bed3e5;
+  }
+  footer:has(#keyboard:not([hidden])) #sub {
+    width: 100%;
+    margin-top: 0;
+  }
+}

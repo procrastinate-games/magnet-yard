@@ -1,29 +1,26 @@
 {
   "schemaVersion": 1,
-  "slug": "game-template",
-  "status": "draft",
-  "title": "Your game title",
-  "shortDescription": "A short invitation to play.",
-  "description": "Describe the player, goal, and main challenge in two or three sentences.",
-  "primaryCategory": "Casual",
-  "categories": [
-    "Casual"
-  ],
-  "dimension": "2D",
+  "slug": "magnet-yard",
+  "status": "published",
+  "title": "Magnet Yard",
+  "shortDescription": "Swing a magnetic crane and sort toy scrap against the clock.",
+  "description": "Take the controls of a magnetic crane for a 90-second shift in a miniature scrapyard. Match metal parts to the symbols on three bins, aim for the center and chase the gold ring for extra points. Keep your streak alive as the belts pick up speed.",
+  "lastModified": "2026-12-25",
+  "primaryCategory": "Arcade",
+  "categories": ["Arcade", "Casual"],
+  "dimension": "3D",
   "controls": [
-    "Describe keyboard controls.",
-    "Describe touch controls."
+    "Drag a part into the matching bin, or tap the part and then the bin.",
+    "Use the arrow keys to select a part and Space to lift it. Choose a bin with Left or Right and press Space again to release.",
+    "Press P or tap Pause to take a break. Choose Play again after the shift to restart."
   ],
   "languages": "English, Russian",
-  "saveNote": "Describe what is saved locally.",
-  "coverAlt": "Describe the game cover.",
-  "accent": "lime",
+  "saveNote": "Your best score, language and sound settings are saved in this browser when local storage is available.",
+  "coverAlt": "A yellow magnetic crane lifts toy scrap over red, blue and purple sorting bins.",
+  "accent": "coral",
   "startQuery": "",
   "featured": false,
   "showSource": false,
-  "supportedDevices": [
-    "desktop",
-    "mobile"
-  ],
+  "supportedDevices": ["desktop", "mobile"],
   "useCustomDomain": true
 }
